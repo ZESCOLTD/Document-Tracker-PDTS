@@ -1,6 +1,5 @@
 <x-layouts::auth :title="__('Register')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+    <div class="flex flex-col gap-6 text-slate-900 [&_label]:!text-slate-900 [&_input]:h-12 [&_input]:rounded-xl [&_input]:!border-[#CFE3D6] [&_input]:!bg-[#F6FAF7] [&_input]:!text-slate-900 [&_input]:placeholder:!text-slate-500 [&_svg]:!text-[#4B5F55]">
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -79,7 +78,7 @@
             </div>
             <div id="messageBox" class="text-center text-sm mb-2"></div>
 
-            <flux:button type="button" variant="primary" class="w-full" id="mainBtn">
+            <flux:button type="button" variant="primary" class="min-h-12 w-full !border-[#075B35] !bg-[#075B35] !text-white hover:!bg-[#00452B]" id="mainBtn">
     <span id="btnContent">
         <i class="bi bi-search"></i>
         <span id="btnText">{{ __('Verify Employee') }}</span>
@@ -93,9 +92,9 @@
 
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-slate-600">
             <span>{{ __('Already have an account?') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
+            <flux:link :href="route('login')" class="font-semibold !text-[#075B35] hover:underline" wire:navigate>{{ __('Log in') }}</flux:link>
         </div>
     </div>
 

@@ -106,7 +106,7 @@
 
                 <div class="mt-6 h-px w-full bg-slate-200" aria-hidden="true"></div>
 
-                <h2 class="mt-6 text-xl font-semibold text-slate-900">Sign In to Your Account</h2>
+                <h2 class="mt-6 text-xl font-semibold text-slate-900">{{ ($title ?? null) === __('Register') ? __('Create an Account') : __('Sign In to Your Account') }}</h2>
 
             </div>
 
