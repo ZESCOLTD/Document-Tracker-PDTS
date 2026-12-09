@@ -18,7 +18,6 @@ use App\Services\Documents\CustodyService;
 use App\Services\Pdts\Signatures\PdfConverter;
 use App\Services\Pdts\Signatures\SignatureProfile;
 use App\Services\Pdts\Templates\TemplateSetup;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -28,8 +27,6 @@ use Spatie\Permission\Models\Permission;
 
 require_once __DIR__.'/../Support/docx.php';
 require_once __DIR__.'/../Support/signatures.php';
-
-uses(RefreshDatabase::class);
 
 /** Stands in for LibreOffice. */
 class LifecycleTestPdfConverter extends PdfConverter

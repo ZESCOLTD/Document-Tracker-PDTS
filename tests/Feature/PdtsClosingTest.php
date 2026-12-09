@@ -8,11 +8,8 @@ use App\Models\PdtsDocumentType;
 use App\Models\User;
 use App\Services\Documents\CustodyService;
 use App\Services\Pdts\Closing\DocumentClosure;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
-
-uses(RefreshDatabase::class);
 
 beforeEach(function () {
     foreach (['documents.view', 'documents.forward', 'documents.acknowledge', 'documents.cancel', 'document_types.manage'] as $permission) {

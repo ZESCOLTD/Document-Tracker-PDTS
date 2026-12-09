@@ -17,15 +17,12 @@ use App\Services\Pdts\Signatures\PdfConverter;
 use App\Services\Pdts\Templates\DocxPackage;
 use App\Services\Pdts\Templates\TemplateDesigner;
 use App\Services\Pdts\Templates\TemplateSetup;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
 require_once __DIR__.'/../Support/docx.php';
-
-uses(RefreshDatabase::class);
 
 beforeEach(function () {
     Storage::fake('private');

@@ -14,11 +14,11 @@ return new class extends Migration
             $table->string('title', 255);
             $table->string('subject', 255);
             $table->text('description')->nullable();
-            $table->foreignId('document_type_id')->constrained('pdts_document_types')->restrictOnDelete();
+            $table->foreignId('document_type_id')->constrained('pdts_document_types');
             $table->string('originating_department', 191);
             $table->string('originating_office', 191);
-            $table->foreignId('registered_by')->constrained('users')->restrictOnDelete();
-            $table->foreignId('current_custodian_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('registered_by')->constrained('users');
+            $table->foreignId('current_custodian_id')->constrained('users');
             $table->string('status', 32)->default('registered')->index();
             $table->timestamp('registered_at');
             $table->timestamps();

@@ -37,7 +37,7 @@ return new class extends Migration
         Schema::create('pdts_document_decisions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('pdts_document_id')->constrained('pdts_documents')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('user_id')->constrained('users');
             // approved, approved_with_conditions, not_approved, returned, noted
             $table->string('decision', 30);
             $table->text('minute')->nullable();

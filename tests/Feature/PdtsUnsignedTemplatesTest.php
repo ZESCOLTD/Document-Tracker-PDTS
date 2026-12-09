@@ -15,7 +15,6 @@ use App\Services\Pdts\InternalDocuments;
 use App\Services\Pdts\Reports\DocumentOrigins;
 use App\Services\Pdts\Signatures\PdfConverter;
 use App\Services\Pdts\Templates\TemplateSetup;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
@@ -23,8 +22,6 @@ use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
 require_once __DIR__.'/../Support/docx.php';
-
-uses(RefreshDatabase::class);
 
 /** Stands in for LibreOffice. */
 class UnsignedTestPdfConverter extends PdfConverter

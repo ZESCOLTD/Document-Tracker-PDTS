@@ -24,7 +24,7 @@ return new class extends Migration
         Schema::create('pdts_document_signatures', function (Blueprint $table) {
             $table->id();
             $table->foreignId('pdts_document_id')->constrained('pdts_documents')->cascadeOnDelete();
-            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('user_id')->constrained('users');
             $table->foreignId('attachment_id')->nullable()->constrained('pdts_document_attachments')->nullOnDelete();
             $table->timestamp('signed_at');
             // SHA-256 of the signed PDF, to show later whether it has changed.

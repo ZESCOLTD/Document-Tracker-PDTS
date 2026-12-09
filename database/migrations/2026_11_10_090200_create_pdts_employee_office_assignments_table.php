@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('pdts_employee_office_assignments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
-            $table->foreignId('office_id')->constrained('pdts_offices')->restrictOnDelete();
+            $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('office_id')->constrained('pdts_offices');
             $table->foreignId('assigned_by')->nullable()->constrained('users')->nullOnDelete();
             $table->string('position', 191)->nullable();
             $table->timestamp('starts_at');

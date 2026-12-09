@@ -90,5 +90,14 @@
             </div>
 
         </form>
+
+        @if (Route::has('register'))
+            <div class="text-center text-sm text-slate-600">
+                <span>{{ __('Don\'t have an account?') }}</span>
+                <flux:link :href="route('register')" class="font-semibold !text-[#075B35] hover:underline">
+                    {{ __('Register') }}
+                </flux:link>
+            </div>
+        @endif
     </div>
 </x-layouts::auth>

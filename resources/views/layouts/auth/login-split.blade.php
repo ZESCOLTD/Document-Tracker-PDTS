@@ -8,7 +8,7 @@
 
 <body class="min-h-dvh overflow-x-hidden bg-[#00452B] font-sans antialiased">
 
-<main class="relative isolate min-h-dvh lg:h-dvh lg:overflow-hidden">
+<main class="relative isolate min-h-dvh lg:flex lg:items-center">
 
     {{-- FULL-SCREEN OFFICE BACKGROUND --}}
     <img
@@ -90,9 +90,9 @@
     </section>
 
     {{-- RIGHT: FLOATING LOGIN CARD --}}
-    <div class="relative z-10 mx-auto w-full max-w-md px-6 pb-16 pt-6 lg:absolute lg:right-[6%] lg:top-1/2 lg:mx-0 lg:h-[83%] lg:w-[32%] lg:max-w-none lg:-translate-y-1/2 lg:p-0">
+    <div class="relative z-10 mx-auto w-full max-w-md px-6 pb-16 pt-6 lg:ml-auto lg:mr-[6%] lg:w-[32%] lg:max-w-none lg:px-0 lg:py-8">
 
-        <div class="relative flex h-auto flex-col justify-center overflow-hidden rounded-3xl bg-white px-8 py-10 shadow-[0_30px_70px_rgba(0,0,0,0.25)] sm:px-10 lg:h-full">
+        <div class="relative flex h-auto flex-col justify-center overflow-hidden rounded-3xl bg-white px-8 py-10 shadow-[0_30px_70px_rgba(0,0,0,0.25)] sm:px-10 lg:min-h-[83dvh]">
 
             <div class="flex flex-col items-center text-center">
 

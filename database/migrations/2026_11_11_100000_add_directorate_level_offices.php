@@ -20,10 +20,10 @@ return new class extends Migration
 
         Schema::table('pdts_offices', function (Blueprint $table) {
             $table->unsignedBigInteger('department_id')->nullable()->change();
-            $table->foreign('department_id')->references('id')->on('pdts_departments')->restrictOnDelete();
+            $table->foreign('department_id')->references('id')->on('pdts_departments');
 
             $table->foreignId('directorate_id')->nullable()->after('department_id')
-                ->constrained('pdts_directorates')->restrictOnDelete();
+                ->constrained('pdts_directorates');
             $table->boolean('is_head')->default(false)->after('parent_office_id');
 
             $table->unique(['directorate_id', 'name'], 'pdts_offices_directorate_name_unique');
@@ -51,7 +51,7 @@ return new class extends Migration
 
         Schema::table('pdts_offices', function (Blueprint $table) {
             $table->unsignedBigInteger('department_id')->nullable(false)->change();
-            $table->foreign('department_id')->references('id')->on('pdts_departments')->restrictOnDelete();
+            $table->foreign('department_id')->references('id')->on('pdts_departments');
         });
     }
 };

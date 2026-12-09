@@ -10,15 +10,12 @@ use App\Models\User;
 use App\Services\Pdts\InternalDocuments;
 use App\Services\Pdts\Templates\RichText;
 use App\Services\Pdts\Templates\TemplateDesigner;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
 require_once __DIR__.'/../Support/docx.php';
-
-uses(RefreshDatabase::class);
 
 beforeEach(function () {
     Storage::fake('private');

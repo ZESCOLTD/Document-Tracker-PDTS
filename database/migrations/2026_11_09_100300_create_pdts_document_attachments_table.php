@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('pdts_document_attachments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pdts_document_id')->constrained('pdts_documents')->restrictOnDelete();
-            $table->foreignId('uploaded_by')->constrained('users')->restrictOnDelete();
+            $table->foreignId('pdts_document_id')->constrained('pdts_documents');
+            $table->foreignId('uploaded_by')->constrained('users');
             $table->string('storage_path', 1024);
             $table->string('original_filename', 255);
             $table->string('mime_type', 127);

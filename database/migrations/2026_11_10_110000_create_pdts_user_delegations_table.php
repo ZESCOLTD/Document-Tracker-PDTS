@@ -10,9 +10,9 @@ return new class extends Migration
     {
         Schema::create('pdts_user_delegations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('principal_user_id')->constrained('users')->restrictOnDelete();
-            $table->foreignId('delegate_user_id')->constrained('users')->restrictOnDelete();
-            $table->foreignId('granted_by')->constrained('users')->restrictOnDelete();
+            $table->foreignId('principal_user_id')->constrained('users');
+            $table->foreignId('delegate_user_id')->constrained('users');
+            $table->foreignId('granted_by')->constrained('users');
             $table->timestamp('starts_at');
             $table->timestamp('expires_at')->nullable();
             $table->timestamp('revoked_at')->nullable();

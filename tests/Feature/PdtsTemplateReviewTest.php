@@ -13,15 +13,12 @@ use App\Models\PdtsOffice;
 use App\Models\User;
 use App\Services\Pdts\InternalDocuments;
 use App\Services\Pdts\Signatures\PdfConverter;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
 require_once __DIR__.'/../Support/docx.php';
-
-uses(RefreshDatabase::class);
 
 /** Stands in for LibreOffice: keeps the Word file it was given. */
 class ReviewTestPdfConverter extends PdfConverter

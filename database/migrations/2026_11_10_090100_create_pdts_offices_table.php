@@ -12,9 +12,9 @@ return new class extends Migration
             $table->id();
             $table->string('code', 64)->nullable()->unique();
             $table->string('name', 191);
-            $table->foreignId('department_id')->constrained('pdts_departments')->restrictOnDelete();
+            $table->foreignId('department_id')->constrained('pdts_departments');
             $table->foreignId('parent_office_id')->nullable()
-                ->constrained('pdts_offices')->restrictOnDelete();
+                ->constrained('pdts_offices');
             $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
 

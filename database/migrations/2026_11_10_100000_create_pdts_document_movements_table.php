@@ -13,8 +13,7 @@ return new class extends Migration
 
             // Explicit short names: Oracle 11g limits identifiers to 30 characters.
             $table->foreignId('pdts_document_id')
-                ->constrained('pdts_documents', indexName: 'pdts_mov_document_fk')
-                ->restrictOnDelete();
+                ->constrained('pdts_documents', indexName: 'pdts_mov_document_fk');
             $table->foreignId('sender_id')
                 ->constrained('users', indexName: 'pdts_mov_sender_fk');
             $table->foreignId('recipient_id')

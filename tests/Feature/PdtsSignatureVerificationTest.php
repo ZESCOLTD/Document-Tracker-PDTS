@@ -7,7 +7,6 @@ use App\Notifications\SignatureChangedNotification;
 use App\Notifications\SignaturePendingNotification;
 use App\Services\Pdts\Signatures\SignatureImageNormaliser;
 use App\Services\Pdts\Signatures\SignatureVerification;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -15,8 +14,6 @@ use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
 require_once __DIR__.'/../Support/signatures.php';
-
-uses(RefreshDatabase::class);
 
 function verificationPng(int $width = 360, int $height = 140): string
 {

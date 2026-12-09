@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('pdts_document_audit_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('pdts_document_id')->constrained('pdts_documents')->restrictOnDelete();
-            $table->foreignId('actor_id')->constrained('users')->restrictOnDelete();
+            $table->foreignId('pdts_document_id')->constrained('pdts_documents');
+            $table->foreignId('actor_id')->constrained('users');
             $table->string('action', 64);
             $table->json('details')->nullable();
             $table->timestamp('occurred_at');

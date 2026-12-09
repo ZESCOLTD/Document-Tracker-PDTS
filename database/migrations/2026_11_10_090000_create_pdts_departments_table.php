@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('code', 64)->nullable()->unique();
             $table->string('name', 191)->unique();
             $table->foreignId('parent_department_id')->nullable()
-                ->constrained('pdts_departments')->restrictOnDelete();
+                ->constrained('pdts_departments');
             $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
         });

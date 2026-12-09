@@ -11,12 +11,9 @@ use App\Models\PdtsUserDelegation;
 use App\Models\User;
 use App\Services\Documents\CustodyService;
 use App\Services\Documents\DocumentAccess;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
-
-uses(RefreshDatabase::class);
 
 beforeEach(function () {
     Storage::fake('private');

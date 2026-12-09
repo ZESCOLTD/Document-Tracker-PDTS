@@ -10,8 +10,7 @@ return new class extends Migration
     {
         Schema::table('pdts_documents', function (Blueprint $table) {
             $table->foreignId('completed_by')->nullable()
-                ->constrained('users', indexName: 'pdts_documents_completed_by_fk')
-                ->restrictOnDelete();
+                ->constrained('users', indexName: 'pdts_documents_completed_by_fk');
             $table->timestamp('completed_at')->nullable();
             $table->text('completion_comments')->nullable();
         });

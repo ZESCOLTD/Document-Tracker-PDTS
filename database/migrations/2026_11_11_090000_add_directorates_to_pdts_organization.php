@@ -29,7 +29,7 @@ return new class extends Migration
         Schema::table('pdts_departments', function (Blueprint $table) {
             // Nullable so existing departments survive; the form requires it.
             $table->foreignId('directorate_id')->nullable()->after('name')
-                ->constrained('pdts_directorates')->restrictOnDelete();
+                ->constrained('pdts_directorates');
         });
 
         Schema::table('pdts_documents', function (Blueprint $table) {
@@ -94,7 +94,7 @@ return new class extends Migration
 
         Schema::table('pdts_departments', function (Blueprint $table) {
             $table->foreignId('parent_department_id')->nullable()->after('name')
-                ->constrained('pdts_departments')->restrictOnDelete();
+                ->constrained('pdts_departments');
         });
 
         Schema::dropIfExists('pdts_directorates');

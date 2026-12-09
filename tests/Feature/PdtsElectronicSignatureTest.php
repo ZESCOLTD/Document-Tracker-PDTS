@@ -17,7 +17,6 @@ use App\Services\Pdts\Signatures\ElectronicSigning;
 use App\Services\Pdts\Signatures\PdfConverter;
 use App\Services\Pdts\Signatures\SignatureImageNormaliser;
 use App\Services\Pdts\Templates\TemplateSetup;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -28,8 +27,6 @@ use Spatie\Permission\Models\Permission;
 
 require_once __DIR__.'/../Support/docx.php';
 require_once __DIR__.'/../Support/signatures.php';
-
-uses(RefreshDatabase::class);
 
 /** Stands in for LibreOffice: keeps the Word file it was given and returns a small PDF. */
 class FakePdfConverter extends PdfConverter
