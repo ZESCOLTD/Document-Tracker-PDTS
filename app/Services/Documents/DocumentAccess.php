@@ -58,13 +58,28 @@ class DocumentAccess
                 ->where(fn (Builder $people) => $people
                     ->where("{$table}.current_custodian_id", $id)
                     ->orWhere("{$table}.recipient_user_id", $id)
-                    ->orWhereJsonContains("{$table}.cc_user_ids", $id)
-                    ->orWhereJsonContains("{$table}.cc_user_ids", (string) $id)
+                    ->tap(fn (Builder $copies) => $this->orWhereCopied($copies, "{$table}.cc_user_ids", $id))
                     ->orWhereHas('movements', fn (Builder $movements) => $movements
                         ->where(fn (Builder $m) => $m->where('sender_id', $id)->orWhere('recipient_id', $id)->orWhere('messenger_id', $id)))
                     // Receiving on behalf of someone it was sent to.
                     ->orWhereHas('movements', fn (Builder $movements) => $movements
                         ->whereIn('recipient_id', PdtsUserDelegation::query()->activeAt()->receiving()
                             ->where('delegate_user_id', $id)->select('principal_user_id'))))));
+    }
+
+    private function orWhereCopied(Builder $query, string $column, int $userId): void
+    {
+        if ($query->getConnection()->getDriverName() === 'oracle') {
+            $wrapped = $query->getQuery()->getGrammar()->wrap($column);
+            $query->orWhereRaw(
+                'JSON_EXISTS('.$wrapped.', \'$[*]?(@ == $numericId || @ == $stringId)\' PASSING CAST(? AS NUMBER) AS "numericId", CAST(? AS VARCHAR2(40)) AS "stringId" FALSE ON ERROR)',
+                [$userId, (string) $userId],
+            );
+
+            return;
+        }
+
+        $query->orWhereJsonContains($column, $userId)
+            ->orWhereJsonContains($column, (string) $userId);
     }
 }
