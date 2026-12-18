@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Services\Documents\DocumentAccess;
 use App\Services\Documents\WorkCounts;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
@@ -200,17 +201,8 @@ class Dashboard extends Component
     {
         $from = now()->subDays(6)->startOfDay();
 
-        $registered = $documents()
-            ->where('registered_at', '>=', $from)
-            ->selectRaw('DATE(registered_at) as day, count(*) as total')
-            ->groupByRaw('DATE(registered_at)')
-            ->pluck('total', 'day');
-
-        $completed = $this->completions($documents)
-            ->where('occurred_at', '>=', $from)
-            ->selectRaw('DATE(occurred_at) as day, count(*) as total')
-            ->groupByRaw('DATE(occurred_at)')
-            ->pluck('total', 'day');
+        $registered = $this->dailyCounts($documents()->where('registered_at', '>=', $from), 'registered_at');
+        $completed = $this->dailyCounts($this->completions($documents)->where('occurred_at', '>=', $from), 'occurred_at');
 
         $days = collect(range(0, 6))->map(fn (int $offset) => $from->copy()->addDays($offset));
 
@@ -219,6 +211,18 @@ class Dashboard extends Component
             'registered' => $days->map(fn ($day) => (int) ($registered[$day->toDateString()] ?? 0))->all(),
             'completed' => $days->map(fn ($day) => (int) ($completed[$day->toDateString()] ?? 0))->all(),
         ];
+    }
+
+    private function dailyCounts(Builder $query, string $column): Collection
+    {
+        $wrapped = $query->getQuery()->getGrammar()->wrap($column);
+        $day = $query->getConnection()->getDriverName() === 'oracle'
+            ? "TO_CHAR({$wrapped}, 'YYYY-MM-DD')"
+            : "DATE({$wrapped})";
+
+        return $query->selectRaw("{$day} as day, count(*) as total")
+            ->groupByRaw($day)
+            ->pluck('total', 'day');
     }
 
     /**
